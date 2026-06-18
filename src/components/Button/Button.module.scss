@@ -1,0 +1,30 @@
+@use '../../assets/styles/variables' as *;
+.btn {
+	width: 130px;
+	height: 40px;
+	background-color: $text-color;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 5px;
+	padding: 10px;
+}
+.btn_link {
+	display: flex;
+	flex-direction: row;
+	gap: 5px;
+	align-items: center;
+	color: $defaul-color;
+	text-decoration: none;
+	font-weight: $font-weight-small;
+	font-size: $font-size-base;
+	line-height: $line-height;
+}
+.btn:hover {
+	background-color: $primary-color;
+}
+@media (min-width: 320px) and (max-width: 767px) {
+	.hideOnMobile {
+		display: none;
+	}
+}

@@ -1,0 +1,51 @@
+@use '../../assets/styles/variables' as *;
+.expertise_item {
+	display: flex;
+	flex-direction: row;
+	gap: 30px;
+	margin-bottom: 30px;
+}
+
+.expertise_heading {
+	color: $primary-color;
+	font-weight: $font-weight-large;
+	font-size: $font-size-large;
+	margin-bottom: 40px;
+	line-height: $line-height;
+}
+.left {
+	width: 85px;
+	text-align: left;
+}
+
+.company {
+	font-weight: $font-weight-large;
+	font-size: $font-size-base;
+	color: $text-color;
+	line-height: $line-height;
+	margin-bottom: 5px;
+}
+.date {
+	font-size: $font-size-base;
+	color: $link-color;
+	font-weight: $font-weight-small;
+	display: inline-block;
+	position: relative;
+	padding-bottom: 5px;
+	line-height: $line-height;
+}
+.right {
+	flex: 1;
+}
+.job {
+	font-weight: $font-weight-large;
+	font-size: $font-size-base;
+	line-height: $line-height;
+	color: $text-color;
+}
+.description {
+	font-weight: $font-weight-small;
+	font-size: $font-size-small;
+	color: $text-color;
+	line-height: 1.5;
+}

@@ -1,0 +1,63 @@
+@use '../../assets/styles/variables' as *;
+.formAdd {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 10px 15px;
+	margin-bottom: 40px;
+	border: 1px solid $primary-color;
+}
+
+.field {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 30px;
+}
+.errMessage {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	justify-content: center;
+}
+
+input {
+	padding: 10px;
+	border: 1px solid $link-color;
+	border-radius: 5px;
+	font-size: 12px;
+	height: 40px;
+	width: 270px;
+}
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+button[type='submit'] {
+	width: 100px;
+	height: 40px;
+	padding: 10px 20px;
+	background-color: $text-color;
+	color: $defaul-color;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+
+button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+.error {
+	color: red;
+}
+@media (min-width: 320px) and (max-width: 767px) {
+	label {
+		font-size: 12px;
+	}
+	.error {
+		font-size: 12px;
+	}
+}

@@ -1,0 +1,86 @@
+@use '../../assets/styles/variables' as *;
+.header {
+	font-weight: $font-weight-large;
+	line-height: $line-height;
+	color: $primary-color;
+	font-size: $font-size-large;
+	margin-bottom: 40px;
+}
+
+.tabs {
+	display: flex;
+	margin-bottom: 20px;
+}
+
+.tabs button {
+	background-color: $defaul-color;
+	font-size: $font-size-base;
+	line-height: $line-height;
+	font-weight: $font-weight-small;
+	border: none;
+	cursor: pointer;
+	transition: background 0.3s;
+}
+.tabs button:not(:first-child)::before {
+	content: '/';
+	margin: 0 2px;
+}
+
+.tabs button:hover {
+	color: $primary-color;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 20px;
+	position: relative;
+}
+
+.card {
+	position: relative;
+	width: 300px;
+	height: 190px;
+	overflow: hidden;
+	margin-bottom: 20px;
+}
+
+.card img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.overlay {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding: 15px;
+	position: absolute;
+	bottom: -100%;
+	background: #ffffff;
+	text-align: start;
+	transition: bottom 0.4s ease;
+	border: 1px solid #dddddd;
+	p {
+		color: $text-color;
+	}
+	h4,
+	a {
+		color: $primary-color;
+	}
+}
+
+.card:hover .overlay {
+	bottom: 0;
+}
+.portfolio-item {
+	transition: all 0.4s ease;
+}
+@media (min-width: 320px) and (max-width: 767px) {
+	.tabs button {
+		color: $text-color;
+	}
+}

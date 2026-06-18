@@ -1,0 +1,23 @@
+@use '../../assets/styles/variables' as *;
+.boxContent {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	h2 {
+		font-weight: $font-weight-large;
+		font-size: $font-size-large;
+		line-height: $line-height;
+		color: $primary-color;
+	}
+	p {
+		font-weight: $font-weight-small;
+		font-size: $font-size-small;
+		line-height: 1.5;
+		color: $text-color;
+	}
+}
+@media (max-width: 600px) {
+	.boxContent {
+		gap: 20px;
+	}
+}

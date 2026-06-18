@@ -1,0 +1,39 @@
+@use '../../assets/styles/variables' as *;
+.title {
+	font-weight: $font-weight-large;
+	line-height: $line-height;
+	color: $primary-color;
+	font-size: $font-size-large;
+	margin-bottom: 40px;
+}
+.contacts {
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 25px;
+	}
+
+	li {
+		display: flex;
+		flex-direction: row;
+		gap: 20px;
+		align-items: center;
+	}
+}
+
+.icons {
+	width: 30px;
+	height: 30px;
+	color: $primary-color;
+}
+.names {
+	font-weight: $font-weight-large;
+	font-size: $font-size-base;
+	line-height: $line-height;
+}
+.links {
+	font-weight: $font-weight-small;
+	font-size: $font-size-base;
+	line-height: $line-height;
+	color: $link-color;
+}

@@ -1,0 +1,14 @@
+@use '../../assets/styles/variables' as *;
+
+.info {
+	padding: 15px 20px;
+	background-color: $container-color;
+	border-left: 4px solid $primary-color;
+
+	p {
+		margin: 0;
+		font-size: $font-size-base;
+		line-height: 1.6;
+		color: $text-color;
+	}
+}

@@ -1,0 +1,89 @@
+@use '../../assets/styles/variables' as *;
+.pageContainer {
+	display: flex;
+	width: 100%;
+	min-height: 100vh;
+}
+
+.contentArea {
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+	flex-grow: 1;
+	padding: 40px 32px;
+	transition: margin-left 0.3s ease;
+}
+
+.sidebarOpen {
+	margin-left: 250px;
+}
+
+.sidebarClosed {
+	margin-left: 0px;
+}
+.scrollTopBtn {
+	width: 30px;
+	height: 30px;
+	position: fixed;
+	bottom: 0px;
+	right: 40px;
+	background-color: $text-color;
+	color: $defaul-color;
+	border: none;
+	border-top-left-radius: 7px;
+	border-top-right-radius: 7px;
+	font-size: 20px;
+	cursor: pointer;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+	transition: background 0.3s;
+}
+
+.icon {
+	width: 18px;
+	height: 18px;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+	.sidebarOpen {
+		padding: 20px 25px;
+		padding-right: 35px;
+		margin-left: 160px !important;
+	}
+
+	.sidebarClosed {
+		padding: 20px 32px;
+		margin-left: 0px;
+	}
+	.scrollTopBtn {
+		right: 15px;
+	}
+}
+
+@media (min-width: 320px) and (max-width: 767px) {
+	.contentArea {
+		padding: 20px 35px;
+		gap: 30px;
+		h2 {
+			font-size: 20px;
+		}
+		p {
+			font-size: 13px;
+		}
+	}
+	.sidebarOpen {
+		padding: 20px 25px;
+		padding-right: 35px;
+		margin-left: 64px !important;
+	}
+
+	.sidebarClosed {
+		padding: 20px 32px;
+		margin-left: 0px;
+	}
+	.scrollTopBtn {
+		right: 5px;
+	}
+	.icon {
+		width: 18px;
+		height: 18px;
+	}
+}

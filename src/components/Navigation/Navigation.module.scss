@@ -1,0 +1,48 @@
+@use '../../assets/styles/variables' as *;
+
+.nav {
+	margin-left: 20px;
+	ul {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+	}
+	li {
+		display: flex;
+		flex-direction: row;
+		gap: 20px;
+		color: $link-color;
+	}
+	li:hover {
+		color: $primary-color;
+	}
+}
+.icon {
+	margin-right: 8px;
+	color: inherit;
+	width: 14px;
+	height: 14px;
+}
+a {
+	text-decoration: none;
+	color: inherit;
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+.linkText {
+	display: inline;
+}
+.active a {
+	color: $primary-color;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+	a {
+		gap: 10px;
+	}
+}
+@media (min-width: 320px) and (max-width: 767px) {
+	.linkText {
+		display: none;
+	}
+}
