@@ -8,7 +8,7 @@ import styles from './TimeLine.module.scss'
 
 export const TimeLine: FC = () => {
 	const dispatch = useDispatch()
-	const { items = [], status } = useSelector((state: RootState) => state.education || {})
+	const { items = [], status } = useSelector((state: any) => state.education || {})
 
 	useEffect(() => {
 		dispatch(fetchEducations() as any)
@@ -36,7 +36,7 @@ export const TimeLine: FC = () => {
 		<div className={styles.timelineWrapper}>
 			<h2 className={styles.heading}>Education</h2>
 			<div className={styles.timeline}>
-				{items.map((item, index) => (
+			{items.map((item: any, index: number) => (
 					<div key={index} className={styles.timelineItem}>
 						<div className={styles.date}>{item.date}</div>
 						<div className={styles.content}>

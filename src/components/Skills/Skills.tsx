@@ -9,7 +9,7 @@ import styles from './Skills.module.scss'
 
 export const Skills: FC = () => {
 	const dispatch = useDispatch()
-	const { skills = [], status } = useSelector((state: RootState) => state.skills || {})
+	const { skills = [], status } = useSelector((state: any) => state.skills || {})
 	const [isEditing, setIsEditing] = useState<boolean>(false)
 
 	useEffect(() => {
@@ -37,7 +37,7 @@ export const Skills: FC = () => {
 				</div>
 			) : (
 				<div className={styles.skillsList}>
-					{skills.map((skill, idx) => (
+					{skills.map((skill: { name: string; range: number }, idx: number) => (
 						<div key={idx} className={styles.skill}>
 							<div className={styles.skillBarWrapper}>
 								<div

@@ -7,9 +7,9 @@ export const store = configureStore({
 		education: educationReducer,
 		skills: skillsReducer,
 	},
-	middleware: getDefaultMiddleware =>
+	middleware: (getDefaultMiddleware) =>
 		getDefaultMiddleware().concat(skillsLocalStorageMiddleware),
-})
+}) as ReturnType<typeof configureStore>
 
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch

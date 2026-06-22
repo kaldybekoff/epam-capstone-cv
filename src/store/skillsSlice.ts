@@ -17,7 +17,7 @@ export const fetchSkills = createAsyncThunk(
 	'skills/fetchSkills',
 	async (_, { getState }) => {
 		const state = getState() as RootState
-		const stored = state.skills.skills
+		const stored = (state as any).skills.skills
 		if (stored.length > 0) {
 			return stored
 		}
@@ -71,12 +71,11 @@ const skillsSlice = createSlice({
 	},
 })
 
-export const skillsLocalStorageMiddleware: Middleware<{}, RootState> =
-	store => next => action => {
-		const result = next(action)
-		const skillsState = (store.getState() as RootState).skills
-		localStorage.setItem('skills', JSON.stringify(skillsState.skills))
-		return result
-	}
+export const skillsLocalStorageMiddleware = (store: any) => (next: any) => (action: any) => {
+	const result = next(action)
+	const skillsState = store.getState().skills
+	localStorage.setItem('skills', JSON.stringify(skillsState.skills))
+	return result
+}
 
 export default skillsSlice.reducer

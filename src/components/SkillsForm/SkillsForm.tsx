@@ -35,7 +35,7 @@ export const SkillsForm: FC<SkillsFormProps> = ({ onClose }) => {
 			name: values.name,
 			range: Number(values.range),
 		}
-		dispatch(addSkill(skill))
+		dispatch(addSkill(skill) as any)
 		resetForm()
 		onClose()
 	}
@@ -85,5 +85,4 @@ export const SkillsForm: FC<SkillsFormProps> = ({ onClose }) => {
 			</Formik>
 		</div>
 	)
-}
 }
