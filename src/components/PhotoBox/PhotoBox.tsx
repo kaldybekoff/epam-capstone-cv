@@ -1,6 +1,19 @@
+import { FC, ReactNode } from 'react'
 import styles from './PhotoBox.module.scss'
 
-export function PhotoBox({ name, photo, title, description }) {
+interface PhotoBoxProps {
+	name: string
+	photo: string
+	title?: string
+	description?: ReactNode
+}
+
+export const PhotoBox: FC<PhotoBoxProps> = ({
+	name,
+	photo,
+	title,
+	description,
+}) => {
 	return (
 		<div className={styles.header}>
 			<div className={styles.user}>

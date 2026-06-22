@@ -1,8 +1,20 @@
-import { ErrorMessage, Field, Form, Formik } from 'formik'
+import { FC } from 'react'
+import { ErrorMessage, Field, Form, Formik, FormikHelpers } from 'formik'
 import { useDispatch } from 'react-redux'
+import type { AppDispatch } from '../../store/store'
 import * as Yup from 'yup'
 import { addSkill } from '../../store/skillsSlice'
 import styles from './SkillsForm.module.scss'
+
+interface SkillFormValues {
+	name: string
+	range: string
+}
+
+interface SkillsFormProps {
+	onClose: () => void
+}
+
 const validationSchema = Yup.object({
 	name: Yup.string().required('Skill name is a required field'),
 	range: Yup.number()
@@ -12,23 +24,28 @@ const validationSchema = Yup.object({
 		.max(100, 'Skill range must be less than or equal to 100'),
 })
 
-export function SkillsForm({ onClose }) {
-	const dispatch = useDispatch()
+export const SkillsForm: FC<SkillsFormProps> = ({ onClose }) => {
+	const dispatch = useDispatch<AppDispatch>()
+
+	const handleSubmit = (
+		values: SkillFormValues,
+		{ resetForm }: FormikHelpers<SkillFormValues>
+	): void => {
+		const skill = {
+			name: values.name,
+			range: Number(values.range),
+		}
+		dispatch(addSkill(skill))
+		resetForm()
+		onClose()
+	}
 
 	return (
 		<div className={styles.formAdd}>
 			<Formik
 				initialValues={{ name: '', range: '' }}
 				validationSchema={validationSchema}
-				onSubmit={(values, { resetForm }) => {
-					const skill = {
-						name: values.name,
-						range: Number(values.range),
-					}
-					dispatch(addSkill(skill))
-					resetForm()
-					onClose()
-				}}
+				onSubmit={handleSubmit}
 			>
 				{({ isValid, dirty }) => (
 					<Form className={styles.form}>
@@ -68,4 +85,5 @@ export function SkillsForm({ onClose }) {
 			</Formik>
 		</div>
 	)
+}
 }

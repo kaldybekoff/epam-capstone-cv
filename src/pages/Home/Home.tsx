@@ -1,8 +1,9 @@
+import { FC } from 'react'
 import userAvatar from '../../assets/images/user-avatar.png'
 import { Button } from '../../components/Button/Button'
 import styles from './Home.module.scss'
 
-export function Home() {
+export const Home: FC = () => {
 	return (
 		<div className={styles.home}>
 			<div className={styles.container}>

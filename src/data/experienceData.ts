@@ -1,4 +1,15 @@
-const experienceData = [
+interface ExperienceInfo {
+	company: string
+	job: string
+	description: string
+}
+
+interface ExperienceItem {
+	date: string
+	info: ExperienceInfo
+}
+
+const experienceData: ExperienceItem[] = [
 	{
 		date: '2013-2014',
 		info: {

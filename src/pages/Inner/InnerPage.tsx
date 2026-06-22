@@ -1,6 +1,6 @@
 import { faChevronUp } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { useState } from 'react'
+import { FC, useState } from 'react'
 import { Address } from '../../components/Address/Address'
 import { Box } from '../../components/Box/Box'
 import { Expertise } from '../../components/Expertise/Expertise'
@@ -14,12 +14,13 @@ import experienceData from '../../data/experienceData'
 import feedbackData from '../../data/Feedback'
 import portfolioItems from '../../data/Portfolio'
 import styles from './InnerPage.module.scss'
-export function InnerPage() {
-	const [isSidebarOpen, setIsSidebarOpen] = useState(true)
-	const scrollToTop = () => {
+
+export const InnerPage: FC = () => {
+	const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true)
+	const scrollToTop = (): void => {
 		window.scrollTo({ top: 0, behavior: 'smooth' })
 	}
-	const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen)
+	const toggleSidebar = (): void => setIsSidebarOpen(!isSidebarOpen)
 
 	return (
 		<div className={styles.pageContainer}>

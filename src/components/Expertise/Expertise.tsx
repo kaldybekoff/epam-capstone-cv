@@ -1,5 +1,22 @@
+import { FC } from 'react'
 import styles from './Expertise.module.scss'
-export function Expertise({ data }) {
+
+interface ExperienceInfo {
+	company: string
+	job: string
+	description: string
+}
+
+interface ExperienceItem {
+	date: string
+	info: ExperienceInfo
+}
+
+interface ExpertiseProps {
+	data: ExperienceItem[]
+}
+
+export const Expertise: FC<ExpertiseProps> = ({ data }) => {
 	return (
 		<div className={styles.expertise}>
 			<h2 className={styles.expertise_heading}>Experience</h2>

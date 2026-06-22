@@ -1,3 +1,4 @@
+import { FC } from 'react'
 import {
 	faFacebookF,
 	faSkype,
@@ -6,7 +7,8 @@ import {
 import { faEnvelope, faPhone } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import styles from './Address.module.scss'
-export function Address() {
+
+export const Address: FC = () => {
 	return (
 		<div className={styles.contacts_container}>
 			<h2 className={styles.title}>Contacts</h2>

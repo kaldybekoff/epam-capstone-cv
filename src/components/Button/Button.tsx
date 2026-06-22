@@ -1,7 +1,14 @@
+import { FC, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import styles from '../Button/Button.module.scss'
 
-export function Button({ text, icon, link }) {
+interface ButtonProps {
+	text: string
+	icon?: ReactNode
+	link: string
+}
+
+export const Button: FC<ButtonProps> = ({ text, icon, link }) => {
 	const isGoBack = text.toLowerCase() === 'go back'
 
 	return (

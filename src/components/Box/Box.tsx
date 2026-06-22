@@ -1,6 +1,16 @@
+import { FC } from 'react'
 import styles from './Box.module.scss'
 
-export function Box({ data }) {
+interface BoxItem {
+	title: string
+	content: string
+}
+
+interface BoxProps {
+	data: BoxItem[]
+}
+
+export const Box: FC<BoxProps> = ({ data }) => {
 	return (
 		<div>
 			{data.map((item, index) => (

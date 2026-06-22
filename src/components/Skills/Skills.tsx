@@ -1,19 +1,21 @@
+import { FC, useEffect, useState } from 'react'
 import { faPen, faSyncAlt } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-
-import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
 import { fetchSkills } from '../../store/skillsSlice'
 import { SkillsForm } from '../SkillsForm/SkillsForm'
 import styles from './Skills.module.scss'
-export function Skills() {
+
+export const Skills: FC = () => {
 	const dispatch = useDispatch()
-	const { skills = [], status } = useSelector(state => state.skills || {})
-	const [isEditing, setIsEditing] = useState(false)
+	const { skills = [], status } = useSelector((state: RootState) => state.skills || {})
+	const [isEditing, setIsEditing] = useState<boolean>(false)
 
 	useEffect(() => {
-		dispatch(fetchSkills())
+		dispatch(fetchSkills() as any)
 	}, [dispatch])
+
 	return (
 		<div className={styles.skillsSection}>
 			<div className={styles.header}>

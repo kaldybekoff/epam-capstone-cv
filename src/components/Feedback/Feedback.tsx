@@ -1,5 +1,18 @@
+import { FC } from 'react'
 import styles from './Feedback.module.scss'
-export function Feedback({ data }) {
+
+interface FeedbackItem {
+	text: string
+	avatar: string
+	name: string
+	link: string
+}
+
+interface FeedbackProps {
+	data: FeedbackItem[]
+}
+
+export const Feedback: FC<FeedbackProps> = ({ data }) => {
 	return (
 		<div className={styles.feedback}>
 			<h2 className={styles.title}>Feedbacks</h2>

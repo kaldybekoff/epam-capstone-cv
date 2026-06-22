@@ -1,4 +1,9 @@
-const aboutme = [
+interface AboutmeItem {
+	title: string
+	content: string
+}
+
+const aboutme: AboutmeItem[] = [
 	{
 		title: 'About me',
 		content:

@@ -1,3 +1,4 @@
+import { FC } from 'react'
 import { faBars, faChevronLeft, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import userAvatar from '../../assets/images/user-avatar.png'
@@ -5,7 +6,13 @@ import { Button } from '../Button/Button'
 import { Navigation } from '../Navigation/Navigation'
 import { PhotoBox } from '../PhotoBox/PhotoBox'
 import styles from './Panel.module.scss'
-export function Panel({ isOpen, toggleSidebar }) {
+
+interface PanelProps {
+	isOpen: boolean
+	toggleSidebar: () => void
+}
+
+export const Panel: FC<PanelProps> = ({ isOpen, toggleSidebar }) => {
 	return (
 		<>
 			<aside className={`${styles.sideBar} ${isOpen ? '' : styles.closed}`}>

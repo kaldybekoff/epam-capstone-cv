@@ -1,6 +1,16 @@
 import code from '../assets/images/code.png'
 import ui from '../assets/images/ui.png'
-const portfolioItems = [
+
+interface PortfolioItem {
+	id: number
+	category: string
+	image: string
+	title: string
+	description: string
+	link: string
+}
+
+const portfolioItems: PortfolioItem[] = [
 	{
 		id: 1,
 		category: 'ui',

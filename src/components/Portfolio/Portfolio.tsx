@@ -1,20 +1,35 @@
+import { FC, useEffect, useRef, useState } from 'react'
 import Isotope from 'isotope-layout'
-import { useEffect, useRef, useState } from 'react'
 import styles from './Portfolio.module.scss'
 
-export function Portfolio({ data }) {
-	const [filterKey, setFilterKey] = useState('*')
-	const gridRef = useRef(null)
-	const iso = useRef(null)
+interface PortfolioItem {
+	id: number
+	category: string
+	image: string
+	title: string
+	description: string
+	link: string
+}
+
+interface PortfolioProps {
+	data: PortfolioItem[]
+}
+
+export const Portfolio: FC<PortfolioProps> = ({ data }) => {
+	const [filterKey, setFilterKey] = useState<string>('*')
+	const gridRef = useRef<HTMLDivElement>(null)
+	const iso = useRef<Isotope | null>(null)
 
 	useEffect(() => {
-		iso.current = new Isotope(gridRef.current, {
-			itemSelector: '.portfolio-item',
-			layoutMode: 'fitRows',
-			fitRows: {
-				gutter: 20,
-			},
-		})
+		if (gridRef.current) {
+			iso.current = new Isotope(gridRef.current, {
+				itemSelector: '.portfolio-item',
+				layoutMode: 'fitRows',
+				fitRows: {
+					gutter: 20,
+				},
+			})
+		}
 
 		return () => iso.current?.destroy()
 	}, [])
@@ -27,7 +42,7 @@ export function Portfolio({ data }) {
 		}
 	}, [filterKey])
 
-	const handleFilterChange = key => () => setFilterKey(key)
+	const handleFilterChange = (key: string) => () => setFilterKey(key)
 
 	return (
 		<div className={styles.portfolio}>

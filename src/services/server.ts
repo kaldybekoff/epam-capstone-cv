@@ -1,6 +1,6 @@
 import { createServer } from 'miragejs'
 
-export function makeServer() {
+export function makeServer(): void {
 	createServer({
 		routes() {
 			this.namespace = 'api'
@@ -37,7 +37,7 @@ export function makeServer() {
 			this.get('/skills', () => skills, { timing: 1000 })
 
 			this.post('/skills', (schema, request) => {
-				const newSkill = JSON.parse(request.requestBody)
+				const newSkill = JSON.parse(request.requestBody as string)
 				skills.push(newSkill)
 				return newSkill
 			})

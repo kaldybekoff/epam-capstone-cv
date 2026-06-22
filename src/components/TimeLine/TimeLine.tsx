@@ -1,16 +1,17 @@
+import { FC, useEffect } from 'react'
 import { faSyncAlt } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import type { RootState } from '../../store/store'
 import { fetchEducations } from '../../store/educationSlice'
 import styles from './TimeLine.module.scss'
 
-export function TimeLine() {
+export const TimeLine: FC = () => {
 	const dispatch = useDispatch()
-	const { items = [], status } = useSelector(state => state.education || {})
+	const { items = [], status } = useSelector((state: RootState) => state.education || {})
 
 	useEffect(() => {
-		dispatch(fetchEducations())
+		dispatch(fetchEducations() as any)
 	}, [dispatch])
 
 	if (status === 'loading' || status === 'idle') {
