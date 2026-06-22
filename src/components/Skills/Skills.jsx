@@ -36,12 +36,14 @@ export function Skills() {
 			) : (
 				<div className={styles.skillsList}>
 					{skills.map((skill, idx) => (
-						<div key={idx} className={styles.skillBarWrapper}>
-							<div
-								className={styles.skillBar}
-								style={{ width: `${skill.range}%` }}
-							>
-								<span className={styles.skillName}>{skill.name}</span>
+						<div key={idx} className={styles.skill}>
+							<div className={styles.skillBarWrapper}>
+								<div
+									className={styles.skillBar}
+									style={{ width: `${skill.range}%` }}
+								>
+									<span className={styles.skillName}>{skill.name}</span>
+								</div>
 							</div>
 						</div>
 					))}
